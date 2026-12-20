@@ -1,0 +1,99 @@
+---
+title: "架构"
+source_repo: "HyperSynapseNetwork/Phira-mp-plus"
+source_ref: "v2.2.1"
+source_commit: "1aab170b812d9f638c09432f09ac5a99df37e5fd"
+source_path: "docs/development/architecture.md"
+source_license: "Apache-2.0"
+sync_generated: true
+order: 60
+---
+
+::: info 自动同步页面
+来源：[`HyperSynapseNetwork/Phira-mp-plus`](https://github.com/HyperSynapseNetwork/Phira-mp-plus) @ `v2.2.1` · 文件 [`docs/development/architecture.md`](https://github.com/HyperSynapseNetwork/Phira-mp-plus/blob/1aab170b812d9f638c09432f09ac5a99df37e5fd/docs/development/architecture.md) · 提交 `1aab170b812d` · 许可：Apache-2.0。本页由 `scripts/docs_sync.py` 生成，请勿直接编辑；修改请先改上游文档再重新同步。
+:::
+
+# 架构
+
+## 系统边界
+
+```
+PMP (游戏运行时) → PostgreSQL
+                                       ↑
+                                   WASM 插件
+```
+
+
+- **PMP** (Phira-mp+): TCP 游戏协议、房间状态机、WASM 插件执行、事件持久化
+
+## 代码地图
+
+Crate 依赖（各 `Cargo.toml`）：
+
+- `phira-mp-common` → `phira-mp-macros`；提供 wire 类型、`BinaryData`、`PROTOCOL_VERSION`、`Stream`。
+- `phira-mp-plus-server-api` 与 `phira-plugin-sdk` 不依赖主服务。
+- `pmpd` → common、macros、server-api；插件 guest 依赖 SDK 与 `wit/phira-plugin.wit`。
+
+服务端内部目标分层（`phira-mp-plus-server/src/server/mod.rs` 顶部注释）：
+
+| 层 | 模块与状态 owner |
+|---|---|
+| L0 | `server/config.rs`、`rate_limiter.rs`、`db.rs`（`DbManager`）、`persistence/wal/` |
+| L1 | `session*.rs`（`Session`/`User`）、`room.rs` + `room_actor/`（`RoomActorState` 由 mailbox 持有）、`persistence/`（`PersistenceWorker`、高频 writer）、`plugin.rs`、`openuds/` |
+| L2 | `server/`（`PlusServerState`/`ServerHandles`、`init`、`accept`、`rooms`、`events`、`query`、`snapshot`、`recovery`） |
+| L3 | `plugin_http/`、`cli/`、`main.rs`（`pmpd` 入口） |
+
+客户端（独立二进制 `pmp`，不进入 daemon 进程）：`src/bin/pmp.rs` 负责 TUI/CLI 子命令与行式交互，`ui_client/` 提供 OpenUDS 客户端（后台读帧、id 匹配、事件/日志流订阅）与 TUI 视图（快照 + daemon 日志环回放、命令面板、`Ctrl-B d` detach；默认只读）。`pmpd` 不内嵌 TUI/控制台，OpenUDS 是唯一本地控制面：`openuds/socket.rs` 是传输层公开 API，Unix 实现在 `socket_unix.rs`（路径解析/0700/0600/同 UID `SO_PEERCRED`），Windows 实现在 `socket_windows.rs`（命名管道/SID 管道名/ACL + 客户端进程 token 校验）；`src/windows_service.rs` 负责 Windows 服务模式（SCM）。
+
+关键状态流：
+
+- 客户端命令 → `session*` → `RoomCommandGateway`/per-room mailbox → `RoomActor` 修改 `RoomActorState` → 刷新快照 → 广播。
+- 持久化事件 → `PersistenceWorker` → `persistence/wal/` admission fsync → PostgreSQL/DLQ → ACK。
+- 插件调用 → `wasm_host.rs`/`wit_host/` → WIT host API；`plugin_http.rs` 处理 HTTP/SSE/WS 路由。
+
+## 核心组件
+
+### Actor 模型
+
+PMP 使用 Actor 模型串行化房间状态变更：
+
+```
+Client → Session Actor → Room Actor Mailbox → Room State
+                        → Room Command Gateway → per-room mailbox
+```
+
+当前状态：
+
+| 组件 | Actor 化程度 |
+|------|-------------|
+| Session | Mailbox 化，命令路径单写者 |
+| Room 控制面 | Mailbox 化 |
+| Room 数据面 | 经 Room Actor mailbox 串行化，状态字段由状态锁保护 |
+| Supervisor | 关键任务注册与健康跟踪 |
+
+### 数据持久化
+
+```
+Event → WAL (fsync) → Queue → Database/Dead-letter → ACK WAL
+                              → TelemetryBatcher → DB batch commit
+```
+
+WAL 覆盖本地崩溃后的未确认事件重放；dead-letter 保留数据库重试耗尽后已序列化的失败事件。两者都不是复制或端到端不丢数据保证：未写入 WAL 的内存队列、宿主机文件系统丢失和数据库自身故障仍可能造成数据丢失。
+
+### 插件系统
+
+```
+PMP → wasmtime (component model)
+    → capability-based 权限
+    → fuel/memory 资源限制
+    → quarantine 故障隔离
+```
+
+插件通过 WIT ABI v3 定义 host API，每插件独立 capability 声明。
+
+## 关键不变量
+
+1. Room 状态变更必须经过 mailbox
+2. WAL ACK 仅在数据到达不可逆终态后发出
+3. 插件调用有 fuel/timeout 上限；阻塞的宿主调用仍会占住该插件的执行槽
+4. 会话发送有界队列，慢消费者不会阻塞其他客户端

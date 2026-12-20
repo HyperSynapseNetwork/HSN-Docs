@@ -1,0 +1,113 @@
+{
+  "policy_version": 1,
+  "primary_locale": "zh-CN",
+  "locale_dirs": {
+    "zh-CN": ""
+  },
+  "ignore_dirs": [
+    ".git",
+    "node_modules",
+    ".vitepress",
+    ".docs-cache",
+    "public",
+    "scripts",
+    "prototype"
+  ],
+  "legacy_prefixes": [
+    "legacy/"
+  ],
+  "home": "index.md",
+  "home_placeholder_phrases": [
+    "不知道写什么了",
+    "HSN存文档的地方",
+    "HSN导的超快",
+    "滚木滚木",
+    "TODO",
+    "占位内容",
+    "本文档是AI乱写"
+  ],
+  "forbidden_phrases": [
+    "TODO",
+    "占位内容",
+    "本文档是AI乱写",
+    "滚木滚木",
+    "不知道写什么了"
+  ],
+  "stale_patterns": [
+    {
+      "id": "old-binary",
+      "description": "PMP 2.x binaries are pmpd/pmp/pmp-admin, not phira-mp-plus-server",
+      "regex": "(?:phira-mp-plus-server-(?:linux|windows)|(?:\\./|target/[^\\s`]*?)phira-mp-plus-server\\b|phira-mp-plus-server\\s+\\[OPTIONS\\]|phira-mp-plus-server\\s+--config)"
+    },
+    {
+      "id": "old-service",
+      "description": "PMP 2.x systemd service is pmpd; pmp is the client and phira-mp-plus is the pre-2.0 name",
+      "regex": "systemctl\\s+(?:restart|start|stop|status)\\s+(?:phira-mp-plus|pmp)\\b"
+    },
+    {
+      "id": "stale-migration",
+      "description": "PMP requires PostgreSQL and does not fall back to JSON or auto-create databases",
+      "regex": "(?:未配置时自动回退|自动回退\\s*JSON|会自动创建数据库和表|JSON 回退)"
+    }
+  ],
+  "pmp_license": {
+    "repo": "HyperSynapseNetwork/Phira-mp-plus",
+    "expected": "Apache-2.0",
+    "forbidden_markers": [
+      "AGPL-3.0",
+      "AGPLv3",
+      "GNU Affero"
+    ],
+    "wrong_license_link": "phira-mp/LICENSE"
+  },
+  "absolute_site_domains": [
+    "docs.phira.htadiy.com"
+  ],
+  "raw_hotlink_hosts": [
+    "raw.githubusercontent.com"
+  ],
+  "required_pages": [
+    "index.md",
+    "getting-started/index.md",
+    "services/index.md",
+    "deploy/index.md",
+    "reference/index.md",
+    "development/index.md",
+    "community/index.md",
+    "legacy/index.md"
+  ],
+  "managed_globs": [
+    "services/pmp.md",
+    "services/hsn-push.md",
+    "services/phira-plus/*.md",
+    "deploy/pmp.md",
+    "deploy/hsnphira-v2-plugin.md",
+    "deploy/phira-plus/*.md",
+    "reference/pmp/*.md",
+    "reference/phira-plus/**/*.md",
+    "community/privacy-pmp.md",
+    "legacy/migration/*.md"
+  ],
+  "managed_exceptions": [],
+  "unmanaged_legacy_copies": [
+    "guide/v3/phira-mp-plus/",
+    "en/guide/v3/phira-mp-plus/",
+    "zh-tw/guide/v3/phira-mp-plus/",
+    "ja/guide/v3/phira-mp-plus/"
+  ],
+  "stub_min_content_lines": 2,
+  "allow_stub": [],
+  "sidebar_file": ".vitepress/cache/sidebar.json",
+  "sidebar_non_zh_prefixes": [
+    "/en/",
+    "/ja/",
+    "/zh-tw/"
+  ],
+  "allowlist": [
+    {
+      "path": "deploy/hsnphira-v2-plugin.md",
+      "rule": "old-service",
+      "reason": "上游插件 Release v0.2.68 的 README 仍写 systemctl restart phira-mp-plus；插件仓库 DOC-5 修正 main 后仍需等下一次插件 Release 再同步（REL-2），届时移除本 allowlist。当前稳定渠道固定 v0.2.68，以与已发布资产一致。"
+    }
+  ]
+}

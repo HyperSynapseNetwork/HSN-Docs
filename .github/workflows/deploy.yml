@@ -1,23 +1,19 @@
-# =============================================================================
-# Deploy to self-hosted server via Rsync over SSH
-# =============================================================================
-# Required repository secrets:
-#   DEPLOY_SSH_KEY   — private SSH key for the deploy user on the server
-#   SERVER_HOST      — hostname or IP of the target server
-#   SERVER_USER      — SSH user on the target server
-#
-# The deploy destination is:  /var/www/hypersynapse-docs
-# Override via the repository variable DEPLOY_TARGET_PATH.
-#
-# Trigger: push to main branch
-# =============================================================================
-
+# Draft: Deploy HSN-Docs to the self-hosted server via rsync over SSH.
+# Changes vs the current deploy.yml:
+#   - runs the same gates as docs-ci before rsync (verify + build + check_docs)
+#   - deploy secrets stay in repository Secrets; nothing is written to the repo
+#   - actions are pinned to full commit SHAs (org convention)
+# Required secrets: DEPLOY_SSH_KEY, SERVER_HOST, SERVER_USER
+# Optional variable: DEPLOY_TARGET_PATH (default /var/www/hypersynapse-docs)
 name: Deploy
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -28,37 +24,45 @@ env:
 
 jobs:
   build-and-deploy:
-    name: Build & Deploy
+    name: Verify, build and deploy
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout (full history)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 0     # required for git history → git-info
+          fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: npm
 
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify generated docs against pinned sources
+        run: python3 scripts/docs_sync.py verify
+
       - name: Build site
-        run: npm run build    # prebuild auto-runs git-info.mjs + generate-sidebar.mjs
+        run: npm run build
+
+      - name: Content and link policy
+        run: python3 scripts/check_docs.py
 
       - name: Deploy via Rsync over SSH
-        uses: easingthemes/ssh-deploy@v4
+        uses: easingthemes/ssh-deploy@00697218f1e1265d798cf941ce1ca643bf9f0a38 # v5.1.2 (node24)
         with:
-          SSH_PRIVATE_KEY:     ${{ secrets.DEPLOY_SSH_KEY }}
-          REMOTE_HOST:         ${{ secrets.SERVER_HOST }}
-          REMOTE_USER:         ${{ secrets.SERVER_USER }}
-          SOURCE:              .vitepress/dist/
-          TARGET:              ${{ vars.DEPLOY_TARGET_PATH || env.DEPLOY_BASE_PATH }}
-          ARGS:                -avz --delete --exclude='.git' --exclude='.user.ini'
-          SCRIPT_BEFORE: |
-            whoami
-          SCRIPT_AFTER: |
-            echo "✅ Deployed to ${{ vars.DEPLOY_TARGET_PATH || env.DEPLOY_BASE_PATH }}"
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.SERVER_HOST }}
+          REMOTE_USER: ${{ secrets.SERVER_USER }}
+          SOURCE: .vitepress/dist/
+          TARGET: ${{ vars.DEPLOY_TARGET_PATH || env.DEPLOY_BASE_PATH }}
+          ARGS: -avz --delete --exclude='.git' --exclude='.user.ini'
+          SCRIPT_BEFORE: whoami
+          SCRIPT_AFTER: echo "Deployed to ${{ vars.DEPLOY_TARGET_PATH || env.DEPLOY_BASE_PATH }}"

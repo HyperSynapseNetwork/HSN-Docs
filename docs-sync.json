@@ -1,0 +1,105 @@
+{
+  "manifest_version": 1,
+  "site": {
+    "repo": "HyperSynapseNetwork/HSN-Docs",
+    "branch": "main"
+  },
+  "defaults": {
+    "asset_dir": "public/synced"
+  },
+  "sources": [
+    {
+      "id": "pmp",
+      "repo": "HyperSynapseNetwork/Phira-mp-plus",
+      "ref": "latest-release",
+      "channel": "stable",
+      "license": "Apache-2.0",
+      "files": [
+        {"src": "README.md", "dest": "services/pmp.md", "order": 10},
+        {"src": "docs/deployment.md", "dest": "deploy/pmp.md", "order": 10},
+        {"src": "docs/features.md", "dest": "reference/pmp/features.md", "order": 10},
+        {"src": "docs/api.md", "dest": "reference/pmp/api.md", "order": 20},
+        {"src": "docs/cli.md", "dest": "reference/pmp/cli.md", "order": 30},
+        {"src": "docs/plugin-dev.md", "dest": "reference/pmp/plugin-dev.md", "order": 40},
+        {"src": "docs/versioning.md", "dest": "reference/pmp/versioning.md", "order": 50},
+        {"src": "docs/development/architecture.md", "dest": "reference/pmp/architecture.md", "order": 60},
+        {"src": "docs/development/testing.md", "dest": "reference/pmp/testing.md", "order": 70},
+        {"src": "docs/development/error-codes.en.md", "dest": "reference/pmp/error-codes.en.md", "order": 80},
+        {"src": "docs/privacy-policy.md", "dest": "community/privacy-pmp.md", "order": 30},
+        {"src": "docs/logo/phira-mp-banner.svg", "dest": "public/synced/pmp/phira-mp-banner.svg", "mode": "asset"},
+        {"src": "docs/operations/config-schema.json", "dest": "public/synced/pmp/config-schema.json", "mode": "asset"}
+      ]
+    },
+    {
+      "id": "plugin",
+      "repo": "FireflyF09/HSNPhira-v2-PMP-plugin",
+      "ref": "latest-release",
+      "channel": "stable",
+      "license": "未声明",
+      "files": [
+        {"src": "README.md", "dest": "deploy/hsnphira-v2-plugin.md", "order": 20},
+        {"src": "docs/hsnphira-v2-to-pmp-plugin.md", "dest": "legacy/migration/hsnphira-v2-backend-to-plugin.md", "order": 20},
+        {"src": "docs/hsnphira-v2-migration.md", "dest": "legacy/migration/hsnphira-v2-data.md", "order": 10}
+      ]
+    },
+    {
+      "id": "ppb",
+      "repo": "HyperSynapseNetwork/Phira-plus-Backend",
+      "ref": "latest-release",
+      "channel": "preview",
+      "license": "Apache-2.0",
+      "files": [
+        {"src": "README.md", "dest": "services/phira-plus/backend.md", "order": 20},
+        {"src": "docs/api.md", "dest": "reference/phira-plus/backend/api.md", "order": 10},
+        {"src": "docs/configuration.md", "dest": "reference/phira-plus/backend/configuration.md", "order": 20},
+        {"src": "docs/pmp-integration.md", "dest": "reference/phira-plus/backend/pmp-integration.md", "order": 30},
+        {"src": "docs/development.md", "dest": "reference/phira-plus/backend/development.md", "order": 40},
+        {"src": "deploy/README.md", "dest": "reference/phira-plus/backend/golden-deployment.md", "order": 50},
+        {"src": "contracts/README.md", "dest": "reference/phira-plus/contracts.md", "order": 70},
+        {"src": "docs/getting-started.md", "dest": "deploy/phira-plus/backend.md", "order": 30},
+        {"src": "docs/deployment.md", "dest": "deploy/phira-plus/backend-ops.md", "order": 31},
+        {"src": "contracts/openapi.json", "dest": "public/synced/ppb/openapi.json", "mode": "asset"},
+        {"src": "contracts/realtime.json", "dest": "public/synced/ppb/realtime.json", "mode": "asset"},
+        {"src": "contracts/route-surface.json", "dest": "public/synced/ppb/route-surface.json", "mode": "asset"}
+      ]
+    },
+    {
+      "id": "ppf",
+      "repo": "HyperSynapseNetwork/Phira-plus-frontend",
+      "ref": "latest-release",
+      "channel": "preview",
+      "license": "Apache-2.0",
+      "files": [
+        {"src": "README.md", "dest": "services/phira-plus/frontend.md", "order": 21},
+        {"src": "docs/getting-started.md", "dest": "reference/phira-plus/frontend/getting-started.md", "order": 10},
+        {"src": "docs/configuration.md", "dest": "reference/phira-plus/frontend/configuration.md", "order": 20},
+        {"src": "docs/development.md", "dest": "reference/phira-plus/frontend/development.md", "order": 30},
+        {"src": "docs/deployment.md", "dest": "deploy/phira-plus/frontend.md", "order": 40}
+      ]
+    },
+    {
+      "id": "panel",
+      "repo": "HyperSynapseNetwork/Phira-plus-panel",
+      "ref": "latest-release",
+      "channel": "preview",
+      "license": "Apache-2.0",
+      "files": [
+        {"src": "README.md", "dest": "services/phira-plus/panel.md", "order": 22},
+        {"src": "docs/getting-started.md", "dest": "deploy/phira-plus/panel.md", "order": 32},
+        {"src": "docs/deployment.md", "dest": "deploy/phira-plus/panel-ops.md", "order": 33},
+        {"src": "docs/configuration.md", "dest": "reference/phira-plus/panel/configuration.md", "order": 20},
+        {"src": "docs/development.md", "dest": "reference/phira-plus/panel/development.md", "order": 40}
+      ]
+    },
+    {
+      "id": "hsn-push",
+      "repo": "HyperSynapseNetwork/HSN-Push",
+      "ref": "branch:main",
+      "channel": "preview",
+      "license": "AGPL-3.0",
+      "files": [
+        {"src": "README.md", "dest": "services/hsn-push.md", "order": 30}
+      ]
+    }
+  ]
+}
