@@ -23,7 +23,7 @@ HyperSynapse Network 技术文档站（VitePress）。面向部署者、插件�
 - 生成器：`scripts/docs_sync.py`（`sync` / `verify` / `check-upstream` / `status`，仅依赖 Python 标准库 + git，原始文件缓存在 `.docs-cache/`）。
 - 内容与链接门禁：`scripts/check_docs.py`（规则见 `docs-policy.json`）。
 - 侧边栏：`scripts/generate-sidebar.mjs` 按目录与 frontmatter `order` 生成，不再扫描非导航目录。
-- 旧 URL/归档：`redirects.json` → `postbuild` 生成静态跳转页（校验目标存在）；`npm run redirects:nginx` 生成 `deploy/nginx/redirects.conf` 301 片段；`legacy/` 自动 `noindex` 且不进 sitemap。
+- 旧 URL/归档：`redirects.json` → `postbuild` 生成静态跳转页（校验目标存在）；`npm run redirects:nginx` 生成 `deploy/nginx/redirects.conf` 301 片段；`legacy/` 自动 `noindex` 且不进 sitemap。维护者操作见 [deploy/nginx/README.md](deploy/nginx/README.md)。
 
 常用命令（Node ≥ 20、Python ≥ 3.10）：
 
@@ -46,7 +46,13 @@ npm run build      # .vitepress/dist/
 npm run preview
 ```
 
-CI（`.github/workflows/docs-ci.yml`）在 PR/push 上执行 `verify` → `build`（含跳转目标校验）→ `check_docs.py`；`.github/workflows/docs-sync.yml` 定时检查上游 Release 并开同步 PR。部署工作流只负责把已通过构建的 `.vitepress/dist/` 发布到服务器，部署凭据只存在于仓库 Secrets，不写入仓库或文档。
+CI（`.github/workflows/docs-ci.yml`）在 PR/push 上执行 `verify` → `build`（含跳转目标校验）→ `check_docs.py`；`.github/workflows/docs-sync.yml` 定时检查上游 Release 并开同步 PR。部署工作流（`deploy.yml`）在 rsync 前同样执行 `verify` → `build` → `check_docs.py`，然后发布 `.vitepress/dist/`；部署凭据只存在于仓库 Secrets，不写入仓库或文档。
+
+## 部署与旧 URL
+
+- 合并到 `main`（或手动 dispatch）会触发 `deploy.yml`：先在 GitHub Actions 中执行 `docs_sync.py verify`、`npm run build`、`check_docs.py`，再通过 rsync 发布 `.vitepress/dist/`；部署目标与凭据在仓库变量/Secrets 中，本仓库不记录。
+- 旧 URL 默认由静态跳转页承接（随 rsync 生效）；如需 HTTP 301，按 [deploy/nginx/README.md](deploy/nginx/README.md) 将 `deploy/nginx/redirects.conf` include 进站点 Nginx 配置。服务器配置变更由维护者执行，不由 workflow 自动修改。
+- 团队头像由仓库内 `public/images/team/<login>.png` 提供（`TeamMember.vue` 优先本地、缺失时回退 GitHub）；构建不再联网下载头像。
 
 ## 新增/修改文档
 

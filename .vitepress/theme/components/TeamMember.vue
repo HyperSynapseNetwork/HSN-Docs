@@ -14,7 +14,7 @@
           :src="avatarUrl(m)"
           :alt="m.name"
           loading="lazy"
-          @error="onImgError"
+          @error="onImgError($event, m)"
         />
       </div>
 
@@ -85,13 +85,20 @@ defineProps<{
 }>()
 
 function avatarUrl(m: TeamMember) {
-  // Append s=160 for a reasonably sized avatar
-  return m.avatar.includes('?') ? `${m.avatar}&s=160` : `${m.avatar}?s=160`
+  // Prefer the committed local avatar (public/images/team/<login>.png) so the
+  // team page does not hotlink GitHub at runtime and works offline. The
+  // `avatar` URL in team-data.ts remains a fallback for missing local files.
+  return `/images/team/${m.login}.png`
 }
 
-// Fallback on broken avatar images
-function onImgError(e: Event) {
+// Fallback to the GitHub avatar if the local image is missing, then hide.
+function onImgError(e: Event, m?: TeamMember) {
   const img = e.target as HTMLImageElement
+  if (m && img.dataset.fallback !== '1') {
+    img.dataset.fallback = '1'
+    img.src = m.avatar.includes('?') ? `${m.avatar}&s=160` : `${m.avatar}?s=160`
+    return
+  }
   img.style.display = 'none'
 }
 </script>

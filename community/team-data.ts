@@ -1,5 +1,9 @@
 import type { TeamMember } from './TeamMember.vue'
 
+// `avatar` is the fallback URL; the team page prefers the committed local
+// avatars under public/images/team/<login>.png and only falls back to GitHub
+// if a local file is missing.
+
 export const members: TeamMember[] = [
   {
     name: 'Firefly',

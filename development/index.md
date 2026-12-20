@@ -50,13 +50,13 @@ order: 0
 ## 旧 URL、归档与 noindex
 
 - 迁移后的旧地址（`/guide/v3/phira-mp-plus/*.html`、`/guide/v1|v2/*`、`/guide/other-docs/*`、`/en|ja|zh-tw/*` 等）记录在 [`redirects.json`](https://github.com/HyperSynapseNetwork/HSN-Docs/blob/main/redirects.json)，由 `scripts/generate-redirects.mjs` 在 `postbuild` 生成静态跳转页（带 `noindex`/`canonical`），并对每个目标做存在性校验（目标缺失会让构建失败）。
-- `npm run redirects:nginx` 会从同一份 `redirects.json` 生成 `deploy/nginx/redirects.conf`（301 规则）；当前 rsync 部署不自动改服务器 Nginx，静态跳转页先保证旧链接可用，维护者再把 snippet include 进站点 server 块即可升级为 301。
+- `npm run redirects:nginx` 会从同一份 `redirects.json` 生成 `deploy/nginx/redirects.conf`（301 规则）；当前 rsync 部署不自动改服务器 Nginx，静态跳转页先保证旧链接可用，维护者按 [`deploy/nginx/README.md`](https://github.com/HyperSynapseNetwork/HSN-Docs/blob/main/deploy/nginx/README.md) 把 snippet include 进站点 server 块即可升级为 301。
 - `legacy/` 页面由 `config.mts` 的 `transformHead` 注入 `robots=noindex, nofollow`，sitemap 过滤 `/legacy/`；不进入主导航。
 - 构建保持 VitePress 默认 `cleanUrls: false`（输出 `.html`），与现有 Nginx `try_files $uri $uri/ /404.html` 兼容；不要改成 `cleanUrls: true`，除非同步更新服务器配置。
 
 ## 已知限制
 
 - `check_docs.py` 校验内部路由与相对文件链接，但不解析 Markdown 标题锚点；锚点由 VitePress 构建与人工复核覆盖。
-- 静态跳转页是 `meta refresh` + JS，不是 HTTP 301；需要严格 301/SEO 时由维护者使用 `deploy/nginx/redirects.conf`。
+- 静态跳转页是 `meta refresh` + JS，不是 HTTP 301；需要严格 301/SEO 时由维护者按 [`deploy/nginx/README.md`](https://github.com/HyperSynapseNetwork/HSN-Docs/blob/main/deploy/nginx/README.md) 使用 `deploy/nginx/redirects.conf`（含 include、验证与回滚步骤）。
 - 同步 PR 使用 `GITHUB_TOKEN` 推送时不会再触发 `pull_request` 工作流；`docs-sync.yml` 因此在开 PR 前自行跑 `build` + `check_docs.py`，或改用 GitHub App/PAT 触发常规 CI。
 - 生成页的许可跟随上游仓库；HSN-Docs 站点代码/内容自身的许可证需在 `LICENSE` 中明确（当前仓库 README 写 MIT 但没有 LICENSE 文件）。

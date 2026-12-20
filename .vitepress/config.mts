@@ -28,7 +28,7 @@ export default defineConfig({
   title: 'HSN Docs',
   description: 'HyperSynapse Network 技术文档：Phira-mp+、HSNPhira 插件与 Phira+ 的部署、使用与参考',
   appearance: 'dark',
-  srcExclude: ['README.md', 'node_modules/**', '.docs-cache/**'],
+  srcExclude: ['README.md', 'deploy/nginx/README.md', 'node_modules/**', '.docs-cache/**'],
   // Keep VitePress default URLs (`*.html`). The existing self-hosted Nginx
   // uses `try_files $uri $uri/ /404.html`, which serves `.html` files and
   // directory indexes; clean URLs would require a server config change.
