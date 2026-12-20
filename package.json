@@ -7,10 +7,14 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "git-info": "node scripts/git-info.mjs",
     "generate-sidebar": "node scripts/generate-sidebar.mjs",
-    "download-avatars": "node scripts/download-avatars.mjs",
-    "prebuild": "node scripts/git-info.mjs && node scripts/generate-sidebar.mjs && node scripts/download-avatars.mjs"
+    "generate-redirects": "node scripts/generate-redirects.mjs",
+    "redirects:nginx": "node scripts/generate-redirects.mjs --out .vitepress/dist --nginx deploy/nginx/redirects.conf",
+    "prebuild": "node scripts/generate-sidebar.mjs",
+    "postbuild": "node scripts/generate-redirects.mjs",
+    "sync-docs": "python3 scripts/docs_sync.py sync",
+    "verify-docs": "python3 scripts/docs_sync.py verify",
+    "check-docs": "python3 scripts/check_docs.py"
   },
   "devDependencies": {
     "vitepress": "^1.6.3",

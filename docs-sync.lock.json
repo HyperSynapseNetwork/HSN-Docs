@@ -1,0 +1,369 @@
+{
+  "lock_version": 1,
+  "generated_by": "scripts/docs_sync.py",
+  "manifest": "docs-sync.json",
+  "sources": {
+    "pmp": {
+      "repo": "HyperSynapseNetwork/Phira-mp-plus",
+      "requested_ref": "latest-release",
+      "resolved_ref": "v2.2.1",
+      "commit": "1aab170b812d9f638c09432f09ac5a99df37e5fd",
+      "channel": "stable",
+      "license": "Apache-2.0"
+    },
+    "plugin": {
+      "repo": "FireflyF09/HSNPhira-v2-PMP-plugin",
+      "requested_ref": "latest-release",
+      "resolved_ref": "v0.2.68",
+      "commit": "deae9b907c28adf7de247fd265a238b33aca503f",
+      "channel": "stable",
+      "license": "未声明"
+    },
+    "ppb": {
+      "repo": "HyperSynapseNetwork/Phira-plus-Backend",
+      "requested_ref": "latest-release",
+      "resolved_ref": "v0.1.127",
+      "commit": "66b7258180692138a3027e42161080454536888f",
+      "channel": "preview",
+      "license": "Apache-2.0"
+    },
+    "ppf": {
+      "repo": "HyperSynapseNetwork/Phira-plus-frontend",
+      "requested_ref": "latest-release",
+      "resolved_ref": "v0.1.0",
+      "commit": "1c59f74a6f7b4cf639fdc12343ac4836db8c5eb5",
+      "channel": "preview",
+      "license": "Apache-2.0"
+    },
+    "panel": {
+      "repo": "HyperSynapseNetwork/Phira-plus-panel",
+      "requested_ref": "latest-release",
+      "resolved_ref": "v0.1.0",
+      "commit": "4e4d1759227155b6035dd648c93aa577f25ae5a0",
+      "channel": "preview",
+      "license": "Apache-2.0"
+    },
+    "hsn-push": {
+      "repo": "HyperSynapseNetwork/HSN-Push",
+      "requested_ref": "branch:main",
+      "resolved_ref": "main",
+      "commit": "e48d41e2152ae3d9e14d8b783c0f606a0f38cb51",
+      "channel": "preview",
+      "license": "AGPL-3.0"
+    }
+  },
+  "files": {
+    "services/pmp.md": {
+      "source": "pmp",
+      "src": "README.md",
+      "mode": "doc",
+      "sha256": "12e59378f1316356af74c891668051f7819d122a985bc0150206a9b3d9c84a12",
+      "source_sha256": "7d6f782f6123de99fbb0612c6118d83bc2cca80e154551646e82d24cda708cdf",
+      "bytes": 12993
+    },
+    "deploy/pmp.md": {
+      "source": "pmp",
+      "src": "docs/deployment.md",
+      "mode": "doc",
+      "sha256": "60061f9fbeb3f3ceee336aad5587b6d8f778d3ffbb70c35b6ae5a3555cdf39ff",
+      "source_sha256": "a1b8ac13cb9743d7669544f5c7769671814b509907f46df73575b622fdf8ca1c",
+      "bytes": 51191
+    },
+    "reference/pmp/features.md": {
+      "source": "pmp",
+      "src": "docs/features.md",
+      "mode": "doc",
+      "sha256": "12e339a4113654a435840dbfd05fded41c382d2bdc64f91ceffe3cc83b030d35",
+      "source_sha256": "0b65e3e7493dd92cd9af6e3463c15466cc92f31c50f91d79165564706ff060bb",
+      "bytes": 27510
+    },
+    "reference/pmp/api.md": {
+      "source": "pmp",
+      "src": "docs/api.md",
+      "mode": "doc",
+      "sha256": "b3b6c1f4fc320c30135ceb969be39b69c3ae0552bf4b0e3cca7986f754537b1b",
+      "source_sha256": "22de88b894a19e96de9277123de118de6a64feadc1f5c9acd67617ade3a8a11e",
+      "bytes": 38183
+    },
+    "reference/pmp/cli.md": {
+      "source": "pmp",
+      "src": "docs/cli.md",
+      "mode": "doc",
+      "sha256": "2141c73685e6b047f24b5308a51afb1911270fadb7df0955ba86a0e1f9921036",
+      "source_sha256": "53108bce2cb426c8d3d2da787823077c2c913111d2aa2456c9d381b5bb7f103e",
+      "bytes": 24397
+    },
+    "reference/pmp/plugin-dev.md": {
+      "source": "pmp",
+      "src": "docs/plugin-dev.md",
+      "mode": "doc",
+      "sha256": "6bd869c6519022ceef1e4a258b437b52292b1a3263ee65828e987748f6b2af6c",
+      "source_sha256": "274f66003975966d5eef64d5adc75b1f9cdb9a88e7d4aa863f9b4769324090b2",
+      "bytes": 22962
+    },
+    "reference/pmp/versioning.md": {
+      "source": "pmp",
+      "src": "docs/versioning.md",
+      "mode": "doc",
+      "sha256": "21c3f57e31196a10f3a1a4a9b5937fe9ee1cb7105b05b5719597e5e7e8929027",
+      "source_sha256": "9ffb2d1102b867f932eb3ff177a455018ed9ae0653e0ac627d69f42cf430dbd1",
+      "bytes": 3568
+    },
+    "reference/pmp/architecture.md": {
+      "source": "pmp",
+      "src": "docs/development/architecture.md",
+      "mode": "doc",
+      "sha256": "91277b6e373e94e83992c620355b120c40eb5280065c4134cd8c0b39df25f615",
+      "source_sha256": "15aa4eb0c0826e01a5f39071afd874008483bbdf034100e7c10fd0b811ea5f1d",
+      "bytes": 4561
+    },
+    "reference/pmp/testing.md": {
+      "source": "pmp",
+      "src": "docs/development/testing.md",
+      "mode": "doc",
+      "sha256": "2ba8e524394cf573fc858b7eb7298c928994ed95a8297e2a2c39cacce323cdaa",
+      "source_sha256": "1a1bcf3effeeedc9c3e0d945e3f2420d3d781e418fe487d26c8126bbf2601b9a",
+      "bytes": 5020
+    },
+    "reference/pmp/error-codes.en.md": {
+      "source": "pmp",
+      "src": "docs/development/error-codes.en.md",
+      "mode": "doc",
+      "sha256": "21a8f53e4af9d37abf88f0b5daff1fd405034e47c93930c0646ba234100b6fef",
+      "source_sha256": "771a7f7d1125a312de6f45a75d831951080828e80ee74d5932f4a5ed2eaa9458",
+      "bytes": 3408
+    },
+    "community/privacy-pmp.md": {
+      "source": "pmp",
+      "src": "docs/privacy-policy.md",
+      "mode": "doc",
+      "sha256": "e30b88411c6f1ad5f6b88d6f7a4754daa87e09486986941ede710e30f2d77064",
+      "source_sha256": "da4da39762ae5b0109ca8737973c2e33bbcf77c589a724c776aeff2e8a249f41",
+      "bytes": 8522
+    },
+    "public/synced/pmp/phira-mp-banner.svg": {
+      "source": "pmp",
+      "src": "docs/logo/phira-mp-banner.svg",
+      "mode": "asset",
+      "sha256": "69e41c0af2e75c694695be0e2e917c4ed1a3bc43b0bd20165ebd9bded3798563",
+      "source_sha256": "69e41c0af2e75c694695be0e2e917c4ed1a3bc43b0bd20165ebd9bded3798563",
+      "bytes": 5689
+    },
+    "public/synced/pmp/config-schema.json": {
+      "source": "pmp",
+      "src": "docs/operations/config-schema.json",
+      "mode": "asset",
+      "sha256": "1642a3cd3a4e42cdbdec84d003eeed219e80c6e2893773ef17b2720931158646",
+      "source_sha256": "1642a3cd3a4e42cdbdec84d003eeed219e80c6e2893773ef17b2720931158646",
+      "bytes": 10079
+    },
+    "deploy/hsnphira-v2-plugin.md": {
+      "source": "plugin",
+      "src": "README.md",
+      "mode": "doc",
+      "sha256": "730e9eeb9c054df939672b029638a3e7abcbf7d5b0399737943bbf900507d144",
+      "source_sha256": "77b7aa4fe46be99f272b63e71347fe6cd6b3e048a8cd21c8967d532954dda943",
+      "bytes": 6049
+    },
+    "legacy/migration/hsnphira-v2-backend-to-plugin.md": {
+      "source": "plugin",
+      "src": "docs/hsnphira-v2-to-pmp-plugin.md",
+      "mode": "doc",
+      "sha256": "8abffe4ca6d847c3b4dde87ba8d8794c08b2705b4ec399cf1d2569c1c8acf868",
+      "source_sha256": "7d72956174082e6ef13855fbfe564f0bd2543655d7789bacc581bc5c456033fc",
+      "bytes": 9196
+    },
+    "legacy/migration/hsnphira-v2-data.md": {
+      "source": "plugin",
+      "src": "docs/hsnphira-v2-migration.md",
+      "mode": "doc",
+      "sha256": "ae913b93a9be1cd707e94ed2b50de9641bf801509cbed9739d07f34cdd809fd3",
+      "source_sha256": "ad2e74fcc948f8c6ac872f5abe51dc65e5f935fbcb634c9fba5e0c5eee6cc9ae",
+      "bytes": 4684
+    },
+    "services/phira-plus/backend.md": {
+      "source": "ppb",
+      "src": "README.md",
+      "mode": "doc",
+      "sha256": "15c80a94c93b145cccedce613f0675b4de7ccf852c54300a38b4911df8bcae97",
+      "source_sha256": "99ffefdd295a0c81a4bcd4338d238d52a3cf296fbf316dfda44a5e2fa5c3a173",
+      "bytes": 12108
+    },
+    "reference/phira-plus/backend/api.md": {
+      "source": "ppb",
+      "src": "docs/api.md",
+      "mode": "doc",
+      "sha256": "535c03e2a2b704a219f974f0499e1372844af7f7e4d70140d679c88678af57cf",
+      "source_sha256": "33c8191ceb284fff6136b5d8c25c7f499e3bd3af7d78d6421a8d35ae8d4955fe",
+      "bytes": 7504
+    },
+    "reference/phira-plus/backend/configuration.md": {
+      "source": "ppb",
+      "src": "docs/configuration.md",
+      "mode": "doc",
+      "sha256": "66d24991153631a2c8574ec1351b273795bf2bd42dc7029e62149ad199af5943",
+      "source_sha256": "7f3f00093a3010f0047dbe8e4012c5c386506cc7bf7a3744da43ea5384ab9351",
+      "bytes": 8055
+    },
+    "reference/phira-plus/backend/pmp-integration.md": {
+      "source": "ppb",
+      "src": "docs/pmp-integration.md",
+      "mode": "doc",
+      "sha256": "7149dab968d4572c06e7bea1c57dcc646189d2edaf5d98cb30cbd63de84a0805",
+      "source_sha256": "79ff2ca6dcb2b55378d7e37f87e22c188233d80fc97ccc6cfa6821aefcfbad23",
+      "bytes": 4284
+    },
+    "reference/phira-plus/backend/development.md": {
+      "source": "ppb",
+      "src": "docs/development.md",
+      "mode": "doc",
+      "sha256": "fe3034903e55c3f6539905aff5e3668fda8cbaa794d38c66f144b303e59dbf39",
+      "source_sha256": "8f31aa86edc7b02bab664ae6b3a259ac7450e7c2c5d422e2058b28a7bb103043",
+      "bytes": 7559
+    },
+    "reference/phira-plus/backend/golden-deployment.md": {
+      "source": "ppb",
+      "src": "deploy/README.md",
+      "mode": "doc",
+      "sha256": "cba3cc2b9df3306c781da10b746fafe547f76ee567631fec1881b418f3e16527",
+      "source_sha256": "b5595f92f83de23f903e934d037c6755f97bcbd3547353d890538402b3ff172d",
+      "bytes": 9608
+    },
+    "reference/phira-plus/contracts.md": {
+      "source": "ppb",
+      "src": "contracts/README.md",
+      "mode": "doc",
+      "sha256": "4bc99b2dddc4222fc6736aed9e164c83020a2c0cc66ca10b142c023ab6aff82e",
+      "source_sha256": "dcdaf2c3582354e13f1850721fc0e77eb5ae02e3fb3e1cd32d79f91fcabaf907",
+      "bytes": 2680
+    },
+    "deploy/phira-plus/backend.md": {
+      "source": "ppb",
+      "src": "docs/getting-started.md",
+      "mode": "doc",
+      "sha256": "f1a6a8758655a69bb20f7dbb68b118bda5749f4d87267cdb643d9b6280825e6f",
+      "source_sha256": "012c6964a79aee20fe1c82d31c8c0ff13415246adbd8c26b51a3565b4a7aff80",
+      "bytes": 7784
+    },
+    "deploy/phira-plus/backend-ops.md": {
+      "source": "ppb",
+      "src": "docs/deployment.md",
+      "mode": "doc",
+      "sha256": "95b95e68223bdadb47ec1f5da34020f56b25adee82753cef05f6ddf54df7b28d",
+      "source_sha256": "4a947aadac9a80e264c0d4f0601dff4f62e595b9108befa02c06c07dd5d4d5df",
+      "bytes": 9834
+    },
+    "public/synced/ppb/openapi.json": {
+      "source": "ppb",
+      "src": "contracts/openapi.json",
+      "mode": "asset",
+      "sha256": "22402e7aca5321b09897ec0c3e2c6b7e1a4cda88e6cfc9b10af3593b3de91785",
+      "source_sha256": "22402e7aca5321b09897ec0c3e2c6b7e1a4cda88e6cfc9b10af3593b3de91785",
+      "bytes": 243121
+    },
+    "public/synced/ppb/realtime.json": {
+      "source": "ppb",
+      "src": "contracts/realtime.json",
+      "mode": "asset",
+      "sha256": "10ad728324502fef283d53b0a40a3465f818b0588a809ff30b2018ecbca791ca",
+      "source_sha256": "10ad728324502fef283d53b0a40a3465f818b0588a809ff30b2018ecbca791ca",
+      "bytes": 1211
+    },
+    "public/synced/ppb/route-surface.json": {
+      "source": "ppb",
+      "src": "contracts/route-surface.json",
+      "mode": "asset",
+      "sha256": "b5a9b04d934d6bb4a4ac3d1e84635ddf8a3d286b8c686aa8f8924ea3f4995303",
+      "source_sha256": "b5a9b04d934d6bb4a4ac3d1e84635ddf8a3d286b8c686aa8f8924ea3f4995303",
+      "bytes": 1817
+    },
+    "services/phira-plus/frontend.md": {
+      "source": "ppf",
+      "src": "README.md",
+      "mode": "doc",
+      "sha256": "e54d53bf11b225ddc73a1ea2276db541bb2dce7e48e50649f68acf4c9314e818",
+      "source_sha256": "7981d4824d9b3461436c269bd9c97d94a423dd97b2a070f02b0d92716b25e65b",
+      "bytes": 7757
+    },
+    "reference/phira-plus/frontend/getting-started.md": {
+      "source": "ppf",
+      "src": "docs/getting-started.md",
+      "mode": "doc",
+      "sha256": "3e56678c1c4abeb81a5711a23fc3eb5ee0aa8695ac600d377f06c534e5f0d753",
+      "source_sha256": "2f5798da338b29299cc3286dba39778858f93183eea7d265ec26d9c4cb79e1fc",
+      "bytes": 3300
+    },
+    "reference/phira-plus/frontend/configuration.md": {
+      "source": "ppf",
+      "src": "docs/configuration.md",
+      "mode": "doc",
+      "sha256": "d41057b038b9a48dfe12966f9ff1a4b32c0e7fcfa04fe7ec38b0351856fa51dc",
+      "source_sha256": "70142f10853ca63739d2ffd9652f9734bb656b1edf4fe093acd59dd94db5bd3e",
+      "bytes": 3282
+    },
+    "reference/phira-plus/frontend/development.md": {
+      "source": "ppf",
+      "src": "docs/development.md",
+      "mode": "doc",
+      "sha256": "a258a33ab2bb6bb9ed1a9996a9d1959663d35234801481e0f23f0707949d5927",
+      "source_sha256": "060e8c6c6361944365b9829c2a1a33320d7f03c70fcccd6322f9fd4320089839",
+      "bytes": 6165
+    },
+    "deploy/phira-plus/frontend.md": {
+      "source": "ppf",
+      "src": "docs/deployment.md",
+      "mode": "doc",
+      "sha256": "6512b724d69bfa051da1d379c0300c7b08b3e2c2a554c88fec31cc792abb6bdf",
+      "source_sha256": "341040d63da03f22ace769b800b29bcc625eca7140cb031f4d0fc7064d7e65b2",
+      "bytes": 6525
+    },
+    "services/phira-plus/panel.md": {
+      "source": "panel",
+      "src": "README.md",
+      "mode": "doc",
+      "sha256": "db8e371f8c115ed94e52f4d976d11be67c5f1fcbbb83de53d5f06a2d4cdb27d5",
+      "source_sha256": "d33af32b39f14fc202270cde8bff4354d2979067b8266ba5064c159715fe6950",
+      "bytes": 7188
+    },
+    "deploy/phira-plus/panel.md": {
+      "source": "panel",
+      "src": "docs/getting-started.md",
+      "mode": "doc",
+      "sha256": "c761e2f3d07cf4baac8d757ed116732601e13749c39a19f0ff48acd6f5258562",
+      "source_sha256": "3612e19dd6b8c3781b964520731e8c67528e0915d8b1291e053d7a2371e44785",
+      "bytes": 3217
+    },
+    "deploy/phira-plus/panel-ops.md": {
+      "source": "panel",
+      "src": "docs/deployment.md",
+      "mode": "doc",
+      "sha256": "2339fc033ecd81e3a79c788ec1adea9b79af41dce380bfaceddd26ef94e611a3",
+      "source_sha256": "26739fd02b2e9906dfbfa3ccdfac97f269da73d8fd9726e5545f0ba552f732e4",
+      "bytes": 2811
+    },
+    "reference/phira-plus/panel/configuration.md": {
+      "source": "panel",
+      "src": "docs/configuration.md",
+      "mode": "doc",
+      "sha256": "721c5bbb531dd33df7d4b9dd12a66f1da14b56e5f47427109d50bc26345225a7",
+      "source_sha256": "09686f270c02fa29a996fd90476cb0c0074f0c3f4127c859f85d0179827b9f47",
+      "bytes": 2900
+    },
+    "reference/phira-plus/panel/development.md": {
+      "source": "panel",
+      "src": "docs/development.md",
+      "mode": "doc",
+      "sha256": "2cd82ac11272ec94aa37f62f3b573a76f9c1b09f608dc7820264e3d4736e4bbc",
+      "source_sha256": "d8b65c8af406914e750754d1d28b8f0dcb5f585f99c89d508b9b3d9bb67c5330",
+      "bytes": 5811
+    },
+    "services/hsn-push.md": {
+      "source": "hsn-push",
+      "src": "README.md",
+      "mode": "doc",
+      "sha256": "62ffdde5cd4693b31fdc98bb0ebffa0cf2b3369d9e5f2c5f51b794dbee4963f7",
+      "source_sha256": "04e4c45f6cc893099232cc6910b7f98305f17778f9f374e3e9b0a6d99a37088f",
+      "bytes": 7100
+    }
+  }
+}

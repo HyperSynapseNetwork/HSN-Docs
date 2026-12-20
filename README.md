@@ -1,225 +1,60 @@
-# HyperSynapse Network Docs
+# HSN Docs
 
-![Deploy](https://github.com/HyperSynapseNetwork/HSN-Docs/actions/workflows/deploy.yml/badge.svg)
+HyperSynapse Network 技术文档站（VitePress）。面向部署者、插件开发者与运维人员，入口为 `https://docs.phira.htadiy.com`。
 
-HyperSynapse Network 技术文档站，基于 [VitePress](https://vitepress.dev) 构建。
+## 信息架构
 
----
+| 目录 | 内容 | 维护方式 |
+|---|---|---|
+| `index.md`、`getting-started/` | 首页与 5 分钟上手路径 | 手写 |
+| `services/` | 服务地图与项目概览（PMP、HSN 插件、Phira+ 三件套、配套服务） | 手写入口 + 产品 README 同步 |
+| `deploy/` | 部署、升级与迁移入口 | 手写入口 + 产品 `docs/deployment*` 同步 |
+| `reference/` | CLI、API、配置、WIT、版本轴、Phira+ 契约 | **全部同步生成**，勿手改 |
+| `development/` | 文档维护与贡献规则 | 手写 |
+| `community/` | 群规、用户协议、隐私政策、团队、捐赠、MC 互通 | 手写 + PMP 隐私政策同步 |
+| `legacy/` | 停止维护项目与旧后端迁移归档 | 归档，不进入主导航 |
 
-## 目录结构
+## 文档源与同步
 
-```
-HSN-Docs/
-├── .vitepress/
-│   ├── config.mts                      # 站点配置（标题、导航、主题等）
-│   └── theme/
-│       ├── index.ts                    # 主题入口（Layout slot + GitMeta）
-│       └── custom.css                  # 自定义样式（Logo发光、毛玻璃等）
-├── .github/workflows/deploy.yml        # CI/CD 自动部署
-├── scripts/
-│   ├── git-info.mjs                    # [自动] 提取 Git 历史 → 页脚显示
-│   └── generate-sidebar.mjs            # [自动] 扫描目录 → 生成侧边栏
-├── guide/
-│   ├── other-docs/                     # 其他文档（用户协议、群规、团队等）
-│   ├── v1/                             # HSNPhira v1
-│   ├── v2/
-│   │   ├── phira-mp/                   # [自动嵌套] v2 的 Phira-mp 子分组
-│   │   └── ...
-│   └── v3/
-│       ├── frontend/                   # [自动嵌套] v3 的 Frontend 子分组
-│       └── ...
-├── public/logo.svg                     # Logo 文件
-├── index.md                            # 首页
-└── package.json
-```
+产品仓库是文档的唯一事实源；本仓库只保存手写入口页与固定 Release 的生成副本：
 
----
+- 同步清单：`docs-sync.json`（源仓库、`latest-release` / `branch:` / `tag:` / `commit:`、文件映射、排序、许可）。
+- 同步锁：`docs-sync.lock.json`（解析出的 tag/commit、每个生成文件的源哈希与生成哈希）。
+- 生成器：`scripts/docs_sync.py`（`sync` / `verify` / `check-upstream` / `status`，仅依赖 Python 标准库 + git，原始文件缓存在 `.docs-cache/`）。
+- 内容与链接门禁：`scripts/check_docs.py`（规则见 `docs-policy.json`）。
+- 侧边栏：`scripts/generate-sidebar.mjs` 按目录与 frontmatter `order` 生成，不再扫描非导航目录。
+- 旧 URL/归档：`redirects.json` → `postbuild` 生成静态跳转页（校验目标存在）；`npm run redirects:nginx` 生成 `deploy/nginx/redirects.conf` 301 片段；`legacy/` 自动 `noindex` 且不进 sitemap。
 
-## 如何添加新文档
-
-### ✅ 推荐方式（全自动）
-
-1. 在 `guide/` 下对应目录新建 `.md` 文件
-2. 文件第一行写 `# 标题`（侧边栏会自动显示这个标题）
-3. 提交并推送
+常用命令（Node ≥ 20、Python ≥ 3.10）：
 
 ```bash
-# 示例：在 HSNPhira v2 下新增一个文档
-echo '# 我的新文档' > guide/v2/my-new-doc.md
-git add -A && git commit -m "add: 我的新文档"
-git push
+npm ci
+python3 scripts/docs_sync.py verify      # 按 lock 固定提交重新生成并比对（CI 必跑）
+npm run build                            # VitePress 构建；prebuild 生成 sidebar；postbuild 生成旧 URL 跳转页
+python3 scripts/check_docs.py            # 内容/链接/陈旧声明/托管副本检查
+python3 scripts/docs_sync.py sync        # 上游有新 Release 时更新生成页与 lock
+python3 scripts/docs_sync.py check-upstream  # 只报告上游漂移，不写文件
 ```
-
-侧边栏**完全自动生成**，无需编辑任何配置文件。
-
-### ⚠️ 什么时候需要手动改 config.mts
-
-只有这些情况需要编辑 `.vitepress/config.mts`：
-
-| 需求 | 修改位置 |
-|------|---------|
-| 修改站点标题 / SEO 描述 | `title` / `description` |
-| 修改导航栏按钮 | `zhNav` / `enNav` 数组 |
-| 修改暗色模式行为 | `appearance` 选项 |
-| 修改部署域名 | `sitemap.hostname` |
-| 修改页脚版权信息 | `themeConfig.footer` |
-
-> ❌ **不需要**手动改 `sidebar` 配置 —— 侧边栏由 `scripts/generate-sidebar.mjs` 在每次 `npm run build` 时自动生成。
-
----
-
-## 目录与侧边栏的对应规则
-
-```
-guide/v2/frontend.md          → HSNPhira v2 组，直接项 "Frontend"
-guide/v2/phira-mp/rust.md     → HSNPhira v2 组，Phira-mp 子分组 → "Rust Phira-mp"
-guide/v2/phira-mp/cpp.md      → HSNPhira v2 组，Phira-mp 子分组 → "C++ Phira-mp"
-```
-
-- **一级子目录**（`v2/`、`v3/` 等）= 侧边栏分组，显示名在 `generate-sidebar.mjs` 的 `GROUP_RENAMES` 中定义
-- **二级子目录**（`phira-mp/`、`frontend/` 等）= 侧边栏嵌套子分组，显示名在 `SUBGROUP_RENAMES` 中定义
-- 三级及更深目录暂不支持
-
-如果需要添加新的版本分组或子分组，编辑 `scripts/generate-sidebar.mjs` 中的 `GROUP_RENAMES` / `SUBGROUP_RENAMES` 映射即可。
-
----
 
 ## 本地开发
 
 ```bash
 npm install
-npm run dev        # → http://localhost:5173
-npm run build      # → .vitepress/dist/（自动执行 git-info + generate-sidebar）
-npm run preview    # → http://localhost:4173
+node scripts/generate-sidebar.mjs
+npm run dev        # http://localhost:5173
+npm run build      # .vitepress/dist/
+npm run preview
 ```
 
-`npm run build` 会自动触发 `prebuild` 钩子，依次执行：
-1. `scripts/git-info.mjs` — 提取每篇文档的最后修改者和时间
-2. `scripts/generate-sidebar.mjs` — 扫描目录生成侧边栏
-3. `vitepress build` — 构建静态站点
+CI（`.github/workflows/docs-ci.yml`）在 PR/push 上执行 `verify` → `build`（含跳转目标校验）→ `check_docs.py`；`.github/workflows/docs-sync.yml` 定时检查上游 Release 并开同步 PR。部署工作流只负责把已通过构建的 `.vitepress/dist/` 发布到服务器，部署凭据只存在于仓库 Secrets，不写入仓库或文档。
 
----
+## 新增/修改文档
 
-## 上传 / 提交注意事项
+- 产品文档：先改上游 `docs/` 并通过上游门禁，再在本仓库 `docs-sync.json` 增加映射并 `sync`。
+- 手写页：直接编辑，但不要复制产品参考内容；遵守 `development/index.md` 的深浅分离与去个人化规则。
+- 历史项目：放进 `legacy/` 并在 `legacy/index.md` 登记替代关系。
+- 非中文翻译：当前仅保留 `zh-CN`；重新启用语言前先补全快速开始/服务地图/社区入口并在 `docs-policy.json` 登记。
 
-### 首次使用
+## 许可与归属
 
-```bash
-git init && git branch -m main
-git remote add origin <你的仓库地址>
-# ... 写文档 ...
-git add -A && git commit -m "first commit"
-git push -u origin main
-```
-
-### 日常流程
-
-```bash
-# 1. 写文档
-vim guide/v2/my-new-doc.md
-
-# 2. 本地预览
-npm run dev
-
-# 3. 构建检查（确保无 dead link 等错误）
-npm run build
-
-# 4. 提交推送
-git add -A && git commit -m "add: xxx"
-git push
-```
-
-### 团队协作须知
-
-- **不要手动改 `cache/sidebar.json` 或 `cache/git-info.json`** — 它们是构建产物
-- **不要删除 `prebuild` 脚本** — 否则侧边栏和 Git 信息不会更新
-- 新增页面只需创建 `.md` 文件，**不要**手动编辑 `config.mts` 中的 `sidebar`
-- 如果其他成员拉取后侧边栏没更新，执行一下 `npm run build` 即可
-- `.vitepress/cache/` 目录在 `.gitignore` 中，不会提交到仓库
-
----
-
-## Git 信息页脚
-
-每篇文档底部自动显示最后修改者和修改时间（格式 `YYYY-MM-DD HH:mm`）。
-
-- 信息来自 `git log -1`，需要文件已被 Git 追踪过
-- 新文件尚未提交时，GitMeta 区域自动隐藏
-- 如需自定义样式，编辑 `.vitepress/theme/components/GitMeta.vue`
-
----
-
-## 自动化部署
-
-推送 `main` 分支 → GitHub Actions 自动构建并 Rsync 到服务器。
-
-### 所需 Secrets
-
-| Secret | 说明 |
-|--------|------|
-| `DEPLOY_SSH_KEY` | 部署用的 SSH 私钥 |
-| `SERVER_HOST` | 服务器 IP / 域名 |
-| `SERVER_USER` | SSH 登录用户名 |
-
-### 可选 Variable
-
-| Variable | 默认值 | 说明 |
-|----------|--------|------|
-| `DEPLOY_TARGET_PATH` | `/var/www/hypersynapse-docs` | 服务器部署路径 |
-
-### 服务器准备
-
-```bash
-sudo useradd -m deploy
-sudo -u deploy mkdir -p ~deploy/.ssh && chmod 700 ~deploy/.ssh
-echo "<公钥>" | sudo tee -a ~deploy/.ssh/authorized_keys
-sudo mkdir -p /var/www/hypersynapse-docs
-sudo chown deploy:deploy /var/www/hypersynapse-docs
-```
-
-### Nginx 示例
-
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name your-domain.com;
-    root /var/www/hypersynapse-docs;
-    index index.html;
-    location / { try_files $uri $uri/ /404.html; }
-    location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }
-}
-```
-
----
-
-## 常见问题
-
-<details>
-<summary>添加文件后侧边栏没变化</summary>
-
-执行 `npm run build` 或者按保存后等热更新。如果还是没有，检查文件是否在正确的目录下（`guide/` 内），以及是否以 `# 标题` 开头。
-</details>
-
-<details>
-<summary>构建报 dead link 错误</summary>
-
-站内链接了不存在的文件或锚点。检查 `.md` 中的 `](path)` 是否都有效。
-</details>
-
-<details>
-<summary>Git 信息没显示</summary>
-
-文件尚未提交过，或者 Git 仓库不存在。首次 commit 后即可。
-</details>
-
-<details>
-<summary>我改了 config.mts 但没生效</summary>
-
-VitePress 热更新会自动检测配置变化。如果没反应，重启 `npm run dev`。
-</details>
-
----
-
-## License
-
-MIT
+本站点代码与手写内容沿用仓库声明的许可（需补充 `LICENSE` 文件）；生成页保留上游许可与来源链接（PMP、Phira+ 为 Apache-2.0；HSN-Push 为 AGPL-3.0；HSN 插件仓库未声明许可，同步页标注“未声明”）。复制/再分发生成内容时请遵守对应上游许可。
