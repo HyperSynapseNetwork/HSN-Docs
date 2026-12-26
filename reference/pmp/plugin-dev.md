@@ -1,8 +1,8 @@
 ---
 title: "Phira-mp+ 插件开发指南"
 source_repo: "HyperSynapseNetwork/Phira-mp-plus"
-source_ref: "v2.2.1"
-source_commit: "1aab170b812d9f638c09432f09ac5a99df37e5fd"
+source_ref: "v2.2.2"
+source_commit: "9fde28af109dc6101e3ef41670858e08b927515a"
 source_path: "docs/plugin-dev.md"
 source_license: "Apache-2.0"
 sync_generated: true
@@ -10,12 +10,12 @@ order: 40
 ---
 
 ::: info 自动同步页面
-来源：[`HyperSynapseNetwork/Phira-mp-plus`](https://github.com/HyperSynapseNetwork/Phira-mp-plus) @ `v2.2.1` · 文件 [`docs/plugin-dev.md`](https://github.com/HyperSynapseNetwork/Phira-mp-plus/blob/1aab170b812d9f638c09432f09ac5a99df37e5fd/docs/plugin-dev.md) · 提交 `1aab170b812d` · 许可：Apache-2.0。本页由 `scripts/docs_sync.py` 生成，请勿直接编辑；修改请先改上游文档再重新同步。
+来源：[`HyperSynapseNetwork/Phira-mp-plus`](https://github.com/HyperSynapseNetwork/Phira-mp-plus) @ `v2.2.2` · 文件 [`docs/plugin-dev.md`](https://github.com/HyperSynapseNetwork/Phira-mp-plus/blob/9fde28af109dc6101e3ef41670858e08b927515a/docs/plugin-dev.md) · 提交 `9fde28af109d` · 许可：Apache-2.0。本页由 `scripts/docs_sync.py` 生成，请勿直接编辑；修改请先改上游文档再重新同步。
 :::
 
 # Phira-mp+ 插件开发指南
 
-> API 参考和 Capability 映射表见 [对外 API 文档](/reference/pmp/api)（手写概览，以 `wit/phira-plugin.wit` 为准）。
+> API 参考和 Capability 映射表见 [对外 API 文档](/reference/pmp/api)（手写概览，以 `wit/phira-plugin.wit` 为准）；逐接口参考见 [插件 API 参考](https://github.com/HyperSynapseNetwork/Phira-mp-plus/blob/9fde28af109dc6101e3ef41670858e08b927515a/docs/reference/plugin-api.md)。
 
 ## 快速开始
 
