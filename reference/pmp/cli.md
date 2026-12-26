@@ -1,8 +1,8 @@
 ---
 title: "cli"
 source_repo: "HyperSynapseNetwork/Phira-mp-plus"
-source_ref: "v2.2.1"
-source_commit: "1aab170b812d9f638c09432f09ac5a99df37e5fd"
+source_ref: "v2.2.2"
+source_commit: "9fde28af109dc6101e3ef41670858e08b927515a"
 source_path: "docs/cli.md"
 source_license: "Apache-2.0"
 sync_generated: true
@@ -10,14 +10,14 @@ order: 30
 ---
 
 ::: info 自动同步页面
-来源：[`HyperSynapseNetwork/Phira-mp-plus`](https://github.com/HyperSynapseNetwork/Phira-mp-plus) @ `v2.2.1` · 文件 [`docs/cli.md`](https://github.com/HyperSynapseNetwork/Phira-mp-plus/blob/1aab170b812d9f638c09432f09ac5a99df37e5fd/docs/cli.md) · 提交 `1aab170b812d` · 许可：Apache-2.0。本页由 `scripts/docs_sync.py` 生成，请勿直接编辑；修改请先改上游文档再重新同步。
+来源：[`HyperSynapseNetwork/Phira-mp-plus`](https://github.com/HyperSynapseNetwork/Phira-mp-plus) @ `v2.2.2` · 文件 [`docs/cli.md`](https://github.com/HyperSynapseNetwork/Phira-mp-plus/blob/9fde28af109dc6101e3ef41670858e08b927515a/docs/cli.md) · 提交 `9fde28af109d` · 许可：Apache-2.0。本页由 `scripts/docs_sync.py` 生成，请勿直接编辑；修改请先改上游文档再重新同步。
 :::
 
 ## 通用
 
 ### `help [command|all|advanced|dev]`
 
-查看命令帮助。`help` 无参数时显示全部命令清单。
+查看命令帮助。`help` 无参数时显示全部命令清单（含启动时注册的“插件扩展命令”段，如 `welcome-config`）；`help <命令>` 仅查询 `specs/` 注册表命令。
 
 | 参数 | 类型 | 说明 |
 |------|------|------|
@@ -88,7 +88,7 @@ help groups
 |------|------|------|
 | `room_id` | `str` | 房间名 |
 
-**输出:** 房间全部信息：状态、用户列表、房主、封禁列表、配置等。
+**输出:** 房间全部信息：状态、用户列表、房主、封禁列表、配置等；其中 `谱面时长` 行显示 `276.4s`（Ready）、`解析中`（Pending）或 `解析失败（兜底 10000s）`（Unavailable）。该值来自运行时解析，不持久化；`pmp attach` 的 Rooms 面板行尾以 `276.4s`/`…`/`?`/`-` 显示同一状态。
 
 ---
 
@@ -669,7 +669,7 @@ help groups
 
 运行基准测试（**进程内沙箱压测版**）。在独立的内存 `PlusServerState` 中调用
 服务器内部 API 生成负载：不跑 phira 线协议、不拉起独立子进程、不访问生产
-PostgreSQL/WAL。虚拟会话使用负数 id，房间使用 `__pmp_bench_` 前缀；沙箱拥有
+PostgreSQL 数据库。虚拟会话使用负数 id，房间使用 `__pmp_bench_` 前缀；沙箱拥有
 独立的 users/rooms 映射、房间 mailbox、配额、round store、EventBus/SSE、
 空插件管理器与 no-op 持久化，压测期间不修改生产用户/房间、不向生产插件派发
 事件，也不会消耗生产房间/会话配额。结束（完成/超时/服务端停机）后沙箱清空。
@@ -685,6 +685,8 @@ json --headless`。
 - **`ramp`** —— 自动加压直到 CPU / RAM 触顶后维持，持续到时长或取消。
 
 > 会话数由房间自动推导：每个房间 2 个独立虚拟成员，`sessions = playing_rooms × 2`。
+>
+> **注意**：本节 `benchmark run` 是管理控制台命令（经 `pmp exec` / TUI 执行）的参数；顶层 `pmpd benchmark run` 的选项见下文「无人值守 / CI 一次性入口」（`--duration <秒>`、`--output json`、`--headless`），两者不是同一入口。
 
 | 参数 | 类型 | 说明 |
 |------|------|------|
@@ -805,34 +807,6 @@ CLI 与 OpenUDS `server.config_reload` 共用同一实现；配置读取、解�
 /connections off
 /check-config
 ```
-
----
-
-### `wal inspect`
-
-查看 WAL 状态统计。
-
-**输出:** WAL 文件路径、文件大小
-
----
-
-### `dead-letter list [limit]`
-
-列出 dead-letter 记录摘要。
-
-| 参数 | 类型 | 说明 |
-|------|------|------|
-| `limit` | `int` (可选) | 显示最近 N 条（默认 10） |
-
-**输出:** dead-letter 总记录数与最近条目摘要
-
----
-
-### `dead-letter replay`
-
-重放 dead-letter 事件到持久化队列。
-
-**输出:** 已提交重放的事件数
 
 ---
 
