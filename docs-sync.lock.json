@@ -6,8 +6,8 @@
     "pmp": {
       "repo": "HyperSynapseNetwork/Phira-mp-plus",
       "requested_ref": "latest-release",
-      "resolved_ref": "v2.2.1",
-      "commit": "1aab170b812d9f638c09432f09ac5a99df37e5fd",
+      "resolved_ref": "v2.2.2",
+      "commit": "9fde28af109dc6101e3ef41670858e08b927515a",
       "channel": "stable",
       "license": "Apache-2.0"
     },
@@ -57,89 +57,89 @@
       "source": "pmp",
       "src": "README.md",
       "mode": "doc",
-      "sha256": "12e59378f1316356af74c891668051f7819d122a985bc0150206a9b3d9c84a12",
-      "source_sha256": "7d6f782f6123de99fbb0612c6118d83bc2cca80e154551646e82d24cda708cdf",
-      "bytes": 12993
+      "sha256": "76069f6a4923fb4a9597e1722e51db6a9857e72dcd13f0b5d931a3d09ffb318c",
+      "source_sha256": "4b9ee9627eff817b720e59cefa96240ae98461d91109ea8925b5f87c566ba739",
+      "bytes": 12712
     },
     "deploy/pmp.md": {
       "source": "pmp",
       "src": "docs/deployment.md",
       "mode": "doc",
-      "sha256": "60061f9fbeb3f3ceee336aad5587b6d8f778d3ffbb70c35b6ae5a3555cdf39ff",
-      "source_sha256": "a1b8ac13cb9743d7669544f5c7769671814b509907f46df73575b622fdf8ca1c",
-      "bytes": 51191
+      "sha256": "12fe45a664aa167f9b51f3a61cc0862985257eea6f9636734cea3bece665ac36",
+      "source_sha256": "402d8becdb838e0d4cac6c10d0ff8df83214631829b184b4bbfabaee61a5be12",
+      "bytes": 37945
     },
     "reference/pmp/features.md": {
       "source": "pmp",
       "src": "docs/features.md",
       "mode": "doc",
-      "sha256": "12e339a4113654a435840dbfd05fded41c382d2bdc64f91ceffe3cc83b030d35",
-      "source_sha256": "0b65e3e7493dd92cd9af6e3463c15466cc92f31c50f91d79165564706ff060bb",
-      "bytes": 27510
+      "sha256": "91c296517b78cca6a0c5cb377596a44904fee2b19703eb6e89c17449f9f53722",
+      "source_sha256": "3b086011909e347cfde3d07c362c2bc65fd68d4c3fa78c4cedc82ab33fc5fe3f",
+      "bytes": 22410
     },
     "reference/pmp/api.md": {
       "source": "pmp",
       "src": "docs/api.md",
       "mode": "doc",
-      "sha256": "b3b6c1f4fc320c30135ceb969be39b69c3ae0552bf4b0e3cca7986f754537b1b",
-      "source_sha256": "22de88b894a19e96de9277123de118de6a64feadc1f5c9acd67617ade3a8a11e",
-      "bytes": 38183
+      "sha256": "9824bdaf79df6e550619ac9aa5ba96dadb59401e328c1e3a406e2f6816db6d32",
+      "source_sha256": "d50f28d2d5a0b8b3ad42e3e1aa55a4feead45913087750265950ef05e2bc79b1",
+      "bytes": 7960
     },
     "reference/pmp/cli.md": {
       "source": "pmp",
       "src": "docs/cli.md",
       "mode": "doc",
-      "sha256": "2141c73685e6b047f24b5308a51afb1911270fadb7df0955ba86a0e1f9921036",
-      "source_sha256": "53108bce2cb426c8d3d2da787823077c2c913111d2aa2456c9d381b5bb7f103e",
-      "bytes": 24397
+      "sha256": "568ebd701e1fe1aff61f5eaffd763fcf7844af78611b60b4c526a9d858f8a0a6",
+      "source_sha256": "56c20305e736f659c02b7c193f6fb2c782b51f85086d5f178ea3173a0631e0eb",
+      "bytes": 24611
     },
     "reference/pmp/plugin-dev.md": {
       "source": "pmp",
       "src": "docs/plugin-dev.md",
       "mode": "doc",
-      "sha256": "6bd869c6519022ceef1e4a258b437b52292b1a3263ee65828e987748f6b2af6c",
-      "source_sha256": "274f66003975966d5eef64d5adc75b1f9cdb9a88e7d4aa863f9b4769324090b2",
-      "bytes": 22962
+      "sha256": "1ff2eec45bc1738718aee29728e5fb26632801379d2f72dc3b12df04e9dae3b9",
+      "source_sha256": "4c0297bb5f4191bae3b88322f256022c012da292ad75332a2193a57a20954b94",
+      "bytes": 23132
     },
     "reference/pmp/versioning.md": {
       "source": "pmp",
       "src": "docs/versioning.md",
       "mode": "doc",
-      "sha256": "21c3f57e31196a10f3a1a4a9b5937fe9ee1cb7105b05b5719597e5e7e8929027",
-      "source_sha256": "9ffb2d1102b867f932eb3ff177a455018ed9ae0653e0ac627d69f42cf430dbd1",
-      "bytes": 3568
+      "sha256": "1c5af54775d2c45007062eb4e70e759d77a1d5753b7900c15a55f4c13818fd18",
+      "source_sha256": "ed7555bc5fceacea83ffdc3b02b8883ce740b03faa91e08f974de316da169ee7",
+      "bytes": 4882
     },
     "reference/pmp/architecture.md": {
       "source": "pmp",
       "src": "docs/development/architecture.md",
       "mode": "doc",
-      "sha256": "91277b6e373e94e83992c620355b120c40eb5280065c4134cd8c0b39df25f615",
-      "source_sha256": "15aa4eb0c0826e01a5f39071afd874008483bbdf034100e7c10fd0b811ea5f1d",
-      "bytes": 4561
+      "sha256": "0d1437ba00321b2d5e2aa326c69a5ceca93a33bce1e2d4f829fb92ef43120055",
+      "source_sha256": "6784aa4398d3437d8804846c7d560cc5f33c8bb470b4dd99d7be622fa9d9f2f8",
+      "bytes": 10584
     },
     "reference/pmp/testing.md": {
       "source": "pmp",
       "src": "docs/development/testing.md",
       "mode": "doc",
-      "sha256": "2ba8e524394cf573fc858b7eb7298c928994ed95a8297e2a2c39cacce323cdaa",
-      "source_sha256": "1a1bcf3effeeedc9c3e0d945e3f2420d3d781e418fe487d26c8126bbf2601b9a",
-      "bytes": 5020
+      "sha256": "1d16bdf0ea2c38d87beb72f78ceaf1ee7944b705f608e0fdae9ec9cde47df3c5",
+      "source_sha256": "1126584791435c6dfaa314f57c7a58c1c1396c2cd8a69c3d0d37676a88328074",
+      "bytes": 12436
     },
     "reference/pmp/error-codes.en.md": {
       "source": "pmp",
       "src": "docs/development/error-codes.en.md",
       "mode": "doc",
-      "sha256": "21a8f53e4af9d37abf88f0b5daff1fd405034e47c93930c0646ba234100b6fef",
-      "source_sha256": "771a7f7d1125a312de6f45a75d831951080828e80ee74d5932f4a5ed2eaa9458",
-      "bytes": 3408
+      "sha256": "7046cdcd393257e9619a3a2f37ebd11884395347724bc13c58b1463acfaea8a0",
+      "source_sha256": "89f2e8f67e270e926a59ec4b8549c7ad4b88ec8edf0367af8d1702d821570d71",
+      "bytes": 3563
     },
     "community/privacy-pmp.md": {
       "source": "pmp",
       "src": "docs/privacy-policy.md",
       "mode": "doc",
-      "sha256": "e30b88411c6f1ad5f6b88d6f7a4754daa87e09486986941ede710e30f2d77064",
-      "source_sha256": "da4da39762ae5b0109ca8737973c2e33bbcf77c589a724c776aeff2e8a249f41",
-      "bytes": 8522
+      "sha256": "d9b9465fa73031e05fdac34d34f32e5371d6ac05216036ff2d44be801e647ad4",
+      "source_sha256": "245518ca1ca4321ba60eedb4a6bdc84b38c8524bc92eede2e8ac6afafec16d6a",
+      "bytes": 8906
     },
     "public/synced/pmp/phira-mp-banner.svg": {
       "source": "pmp",
@@ -153,9 +153,9 @@
       "source": "pmp",
       "src": "docs/operations/config-schema.json",
       "mode": "asset",
-      "sha256": "1642a3cd3a4e42cdbdec84d003eeed219e80c6e2893773ef17b2720931158646",
-      "source_sha256": "1642a3cd3a4e42cdbdec84d003eeed219e80c6e2893773ef17b2720931158646",
-      "bytes": 10079
+      "sha256": "76c9b623c966147e52b5bb0bbbc9e8e29c4c94122d0d9a11e40e34b83576bd3b",
+      "source_sha256": "76c9b623c966147e52b5bb0bbbc9e8e29c4c94122d0d9a11e40e34b83576bd3b",
+      "bytes": 11847
     },
     "deploy/hsnphira-v2-plugin.md": {
       "source": "plugin",
